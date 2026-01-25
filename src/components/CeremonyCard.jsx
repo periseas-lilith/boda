@@ -269,18 +269,6 @@ export default function CeremonyParallax({ cfg = {} }) {
                     }}
                   >Agregar al calendario</Button>
                 )}
-                <Button
-                  href={whatsappUrl}
-                  target="_blank"
-                  variant="contained"
-                  sx={{
-                    background: "linear-gradient(90deg, #25D366, #128C7E)",
-                    boxShadow: "0 10px 30px rgba(18,140,126,.35)",
-                    "&:hover": { filter: "brightness(1.05)" },
-                  }}
-                >
-                  Confirmar por WhatsApp
-                </Button>
               </Box>
             </Grid>
           </Grid>

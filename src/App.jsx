@@ -22,7 +22,7 @@ export default function App() {
   const [loading, setLoading] = useState(true)
 
   const countdown = useMemo(() => {
-    const target = new Date('2027-02-06T12:30:00')
+    const target = new Date('2027-02-06T16:00:00')
     const diff = Math.max(0, target - now)
     return {
       days: Math.floor(diff / 86400000),
@@ -33,7 +33,7 @@ export default function App() {
 
   const religiousCeremony = {
     date: "Sábado 6 de febrero de 2027",
-    time: "12:30 PM",
+    time: "4:00 PM",
     addressText: "Parroquia de la Virgen de la Soledad, Fundadores 205, Centro, 71980 Puerto Escondido, Oax., México",
     placeUrl: "https://www.google.com/maps/search/?api=1&query=Parroquia%20de%20la%20Virgen%20de%20la%20Soledad%20Fundadores%20205%20Centro%2071980%20Puerto%20Escondido%20Oax.%20M%C3%A9xico",
     icsStart: "20270206T123000",
@@ -95,12 +95,21 @@ export default function App() {
           heroImage: "/foto_1.jpg",
           couple: "A & J",
           date: "Sábado 6 de febrero, 2027",
-          time: "12:30 PM",
+          time: "04:00 PM",
         }}
         countdown={countdown}
         targetId="ceremonia"
       />
       <Container maxWidth="md" sx={{ pb: 6 }}>
+        <CeremonyCard cfg={religiousCeremony} whatsappUrl={whatsappUrl} />
+        <ReceptionCard
+          cfg={{
+            venueName: "La Terraza",
+            addressText: "Av. Del Morro S/N, Marinero, 70934 Puerto Escondido, Oax.",
+            placeUrl: "https://maps.app.goo.gl/EenEV9thnGf4JAjL9?g_st=aw",
+            coverUrl: "/casa_frida.jpg",
+          }}
+        />
         <ReligiousCard
           ceremony={{
             date: "Sábado 6 de febrero de 2027.",
@@ -129,18 +138,6 @@ export default function App() {
             "/img/hotel/h3.jpg",
           ]}
         />
-        <CeremonyCard cfg={religiousCeremony} whatsappUrl={whatsappUrl} />
-
-
-        <ReceptionCard
-          cfg={{
-            venueName: "La Terraza",
-            addressText: "Av. Del Morro S/N, Marinero, 70934 Puerto Escondido, Oax.",
-            placeUrl: "https://maps.app.goo.gl/EenEV9thnGf4JAjL9?g_st=aw",
-            coverUrl: "/casa_frida.jpg",
-          }}
-        />
-
         <GalleryShowcasePro
           video={{ src: "/img/dali/dali_3.mp4", poster: "/img/dali/dali_1.jpg", caption: "" }}
           images={[

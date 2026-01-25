@@ -61,7 +61,7 @@ function Section({ title, overline, children }) {
                     }}
                 />
                 <Typography
-                    variant="h5"
+                    variant="body2"
                     sx={{ fontFamily: "serif", fontWeight: 800, letterSpacing: 0.2 }}
                 >
                     {title}
@@ -127,8 +127,8 @@ export default function ReligiousDetails({
     travel = {
         range: "5 – 8 febrero 2027 (4 días, 3 noches)",
         deposits: [
-            { title: "Apartado", amount: 500, note: "por persona", deadline: "30 enero 2026" },
-            { title: "50% del total", amount: null, note: "", deadline: "30 junio 2026" },
+            { title: "Apartado", amount: 500, note: "por persona", deadline: "28 febrero 2026" },
+            { title: "50% del total", amount: null, note: "", deadline: "30 julio 2026" },
             { title: "Liquidación", amount: null, note: "", deadline: "30 diciembre 2026" },
         ],
     },
@@ -388,11 +388,6 @@ export default function ReligiousDetails({
                                         <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
                                             <Chip
                                                 size="small"
-                                                label={`Noche: ${peso(r.perNight)}`}
-                                                sx={{ border: `1px solid ${BLUE_LINE}`, background: "#fff" }}
-                                            />
-                                            <Chip
-                                                size="small"
                                                 label={`3 noches: ${peso(r.threeNights)}`}
                                                 sx={{ background: BLUE_SOFT, border: `1px solid ${BLUE_LINE}` }}
                                             />
@@ -431,11 +426,6 @@ export default function ReligiousDetails({
                                             </Typography>
                                         </Box>
                                         <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-                                            <Chip
-                                                size="small"
-                                                label={`Noche: ${peso(r.perNight)}`}
-                                                sx={{ border: `1px solid ${BLUE_LINE}`, background: "#fff" }}
-                                            />
                                             <Chip
                                                 size="small"
                                                 label={`3 noches: ${peso(r.threeNights)}`}
@@ -491,8 +481,8 @@ export default function ReligiousDetails({
                                         <Typography variant="body2" sx={{ opacity: 0.8, mb: 0.5 }}>
                                             Transporte redondo (4 días)
                                         </Typography>
-                                        <Typography variant="h3" sx={{ fontWeight: 900, color: BLUE }}>
-                                            {peso(transport.price)}
+                                        <Typography variant="body2" sx={{ fontWeight: 700, color: BLUE }}>
+                                            {`${peso(transport.price)} + habitación`}
                                         </Typography>
                                     </Box>
 
@@ -519,3 +509,5 @@ export default function ReligiousDetails({
         </section>
     );
 }
+
+
