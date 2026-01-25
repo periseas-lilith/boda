@@ -160,18 +160,6 @@ export default function ReceptionShowcase({ cfg = {} }) {
 
               <Box sx={{ display: "grid", gap: 1.25, color: "rgba(255,255,255,.95)", mt: 2 }}>
                 <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <AccessTimeIcon fontSize="small" />
-                  <Typography component="strong" sx={{ fontWeight: 700 }}>{receptionTime}</Typography>
-                </Box>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <AttachMoneyIcon fontSize="small" />
-                  <Typography>Menú <strong>${pricePerPerson} MXN</strong> por persona</Typography>
-                </Box>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <VerifiedIcon fontSize="small" />
-                  <Typography>Aportación del <strong>50%</strong> antes del <strong>{depositDeadline}</strong>. Pago total 30 de noviembre</Typography>
-                </Box>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                   <PlaceIcon fontSize="small" />
                   <Typography sx={{ opacity: .95 }}>{addressText}</Typography>
                 </Box>

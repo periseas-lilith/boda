@@ -223,7 +223,7 @@ export default function CeremonyParallax({ cfg = {} }) {
                   mb: 2,
                 }}
               >
-                Detalles de la ceremonia religiosa
+                Ceremonia Religiosa
               </Typography>
 
               <Box sx={{ display: "grid", gap: 1.25, color: "rgba(255,255,255,.95)" }}>

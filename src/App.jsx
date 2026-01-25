@@ -90,7 +90,7 @@ export default function App() {
       <Preloader loading={loading} minShowMs={2000} />
 
       {/* Contenido completo siempre renderizado */}
-        <Hero
+      <Hero
         cfg={{
           heroImage: "/foto_1.jpg",
           couple: "A & J",
@@ -101,20 +101,6 @@ export default function App() {
         targetId="ceremonia"
       />
       <Container maxWidth="md" sx={{ pb: 6 }}>
-        <CeremonyCard cfg={religiousCeremony} whatsappUrl={whatsappUrl} />
-
-
-        <ReceptionCard
-          cfg={{
-            venueName: "EL COSTE",
-            addressText: "Av. Del Morro S/N, Marinero, 70934 Puerto Escondido, Oax.",
-            placeUrl: "https://www.google.com/maps/search/?api=1&query=Av.%20Del%20Morro%20S%2FN%2C%20Marinero%2C%2070934%20Puerto%20Escondido%2C%20Oax.",
-            receptionTime: "3:00 PM",
-            pricePerPerson: 300,
-            depositDeadline: "15 de noviembre",
-            coverUrl: "/casa_frida.jpg",
-          }}
-        />
         <ReligiousCard
           ceremony={{
             date: "Sábado 6 de febrero de 2027",
@@ -135,7 +121,6 @@ export default function App() {
             cta: null,
           }}
         />
-
         <ReligiousDetails
           coverUrl="/img/mapa_zicatela.jpg"
           hotelPhotos={[
@@ -144,6 +129,18 @@ export default function App() {
             "/img/hotel/h3.jpg",
           ]}
         />
+        <CeremonyCard cfg={religiousCeremony} whatsappUrl={whatsappUrl} />
+
+
+        <ReceptionCard
+          cfg={{
+            venueName: "La Terraza",
+            addressText: "Av. Del Morro S/N, Marinero, 70934 Puerto Escondido, Oax.",
+            placeUrl: "https://maps.app.goo.gl/EenEV9thnGf4JAjL9?g_st=aw",
+            coverUrl: "/casa_frida.jpg",
+          }}
+        />
+
         <GalleryShowcasePro
           video={{ src: "/img/dali/dali_3.mp4", poster: "/img/dali/dali_1.jpg", caption: "" }}
           images={[
@@ -189,3 +186,4 @@ function preloadImage(url) {
     img.onload = res; img.onerror = rej; img.src = url
   })
 }
+

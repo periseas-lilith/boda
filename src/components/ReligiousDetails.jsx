@@ -143,7 +143,7 @@ export default function ReligiousDetails({
     }, []);
 
     return (
-        <section id="detalles-religiosa" className="reveal" style={{ margin: 0 }}>
+        <section id="detalles-religiosa" style={{ margin: 0 }}>
             <style>{`
         #detalles-religiosa{ scroll-margin-top:84px; }
 
