@@ -103,7 +103,7 @@ export default function App() {
       <Container maxWidth="md" sx={{ pb: 6 }}>
         <ReligiousCard
           ceremony={{
-            date: "Sábado 6 de febrero de 2027",
+            date: "Sábado 6 de febrero de 2027.",
             church: "Parroquia de la Virgen de la Soledad",
             address: "Fundadores 205, Centro, 71980 Puerto Escondido, Oax.",
             notes: "Boda destino en la costa. Publicaremos horarios y logística completa pronto.",
