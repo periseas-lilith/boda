@@ -92,7 +92,7 @@ export default function App() {
       {/* Contenido completo siempre renderizado */}
         <Hero
         cfg={{
-          heroImage: "./public/foto_1.jpg", // ← tu foto sigue intacta
+          heroImage: "/foto_1.jpg",
           couple: "A & J",
           date: "Sábado 6 de febrero, 2027",
           time: "12:30 PM",
