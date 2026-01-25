@@ -144,11 +144,8 @@ export default function ReligiousDetails({
 
     return (
         <section id="detalles-religiosa" className="reveal" style={{ margin: 0 }}>
-            {/* Mostrar solo al hacer clic */}
             <style>{`
-        #detalles-religiosa{ display:none; scroll-margin-top:84px; opacity:0; }
-        #detalles-religiosa:target{ display:block; animation:fadeIn .35s ease; opacity:1; }
-        @keyframes fadeIn{ from{opacity:0; transform: translateY(6px);} to{opacity:1; transform:none;} }
+        #detalles-religiosa{ scroll-margin-top:84px; }
 
         /* Carruseles horizontales con snap y texto envuelto */
         .h-scroll {

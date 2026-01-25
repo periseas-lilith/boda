@@ -1,5 +1,5 @@
 // components/ReceptionShowcase.jsx
-import React, { useMemo, useState, useCallback, useEffect, useRef } from "react";
+import React, { useMemo } from "react";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
@@ -11,8 +11,6 @@ import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import VerifiedIcon from "@mui/icons-material/Verified";
 import PlaceIcon from "@mui/icons-material/Place";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
-import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 
 export default function ReceptionShowcase({ cfg = {} }) {
   const {
@@ -20,65 +18,19 @@ export default function ReceptionShowcase({ cfg = {} }) {
     pricePerPerson = "—",
     depositDeadline = "—",
     mapReception,
-    venueName = "La Casa de Frida, Cholula",
+    venueName = "EL COSTE",
     coverUrl = "/casa_frida.jpg",
     // Pasa aquí tu dirección:
-    addressText = "Av. 5 de Mayo 201, San Miguel, Centro San Andrés Cholula, 72810 San Andrés Cholula, Pue.",
-    menuPhotos = [],
+    addressText = "Av. Del Morro S/N, Marinero, 70934 Puerto Escondido, Oax.",
     placeUrl,   // opcional: URL de Google Maps tipo /maps/place/...@lat,lng,zoom
     embedUrl,   // opcional: iframe “Insertar mapa”
   } = cfg;
-
-  const hasPhotos = Array.isArray(menuPhotos) && menuPhotos.length > 0;
 
   // ---- Enlace “Abrir en Google Maps” (usa placeUrl si existe; si no, busca por addressText)
   const mapsLink = useMemo(() => {
     if (placeUrl) return placeUrl;
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressText)}`;
   }, [placeUrl, addressText]);
-
-  // --- NAV 1×1 ---
-  const [idx, setIdx] = useState(0);
-  const next = useCallback(() => setIdx((i) => (i + 1) % (menuPhotos.length || 1)), [menuPhotos.length]);
-  const prev = useCallback(() => setIdx((i) => (i - 1 + (menuPhotos.length || 1)) % (menuPhotos.length || 1)), [menuPhotos.length]);
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (!hasPhotos) return;
-      if (e.key === "ArrowRight") next();
-      if (e.key === "ArrowLeft") prev();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [hasPhotos, next, prev]);
-
-  // Swipe/drag
-  const swipeRef = useRef(null);
-  useEffect(() => {
-    const el = swipeRef.current;
-    if (!el) return;
-    let startX = 0, startY = 0, touching = false;
-    const start = (x, y) => { touching = true; startX = x; startY = y; };
-    const end = (x, y) => {
-      if (!touching) return;
-      const dx = x - startX, dy = y - startY; touching = false;
-      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 30) (dx < 0 ? next() : prev());
-    };
-    const onTouchStart = (e) => { const t = e.touches[0]; start(t.clientX, t.clientY); };
-    const onTouchEnd = (e) => { const t = e.changedTouches[0]; end(t.clientX, t.clientY); };
-    const onMouseDown = (e) => start(e.clientX, e.clientY);
-    const onMouseUp = (e) => end(e.clientX, e.clientY);
-    el.addEventListener("touchstart", onTouchStart, { passive: true });
-    el.addEventListener("touchend", onTouchEnd);
-    el.addEventListener("mousedown", onMouseDown);
-    el.addEventListener("mouseup", onMouseUp);
-    return () => {
-      el.removeEventListener("touchstart", onTouchStart);
-      el.removeEventListener("touchend", onTouchEnd);
-      el.removeEventListener("mousedown", onMouseDown);
-      el.removeEventListener("mouseup", onMouseUp);
-    };
-  }, [next, prev]);
 
   // --- MAPA ---
   const parseLatLngFromPlaceUrl = (url) => {
@@ -189,7 +141,7 @@ export default function ReceptionShowcase({ cfg = {} }) {
       <Box className="recep-hero" sx={{ px: 0, py: { xs: 6, md: 8 } }}>
         <Box className="glass-panel" sx={{ mx: "auto", maxWidth: 1120, px: { xs: 2.5, sm: 4, md: 5 }, py: { xs: 2.5, sm: 4 } }}>
           <Grid container spacing={3} alignItems="center">
-            <Grid item xs={12} md={7}>
+            <Grid item xs={12}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
                 <Tooltip title="¡Delicioso!">
                   <IconButton color="inherit" size="small" sx={{ color: "white" }}>
@@ -251,49 +203,6 @@ export default function ReceptionShowcase({ cfg = {} }) {
               </Box>
             </Grid>
 
-            {/* Derecha: VISOR vertical */}
-            <Grid item xs={12} md={5}>
-              {hasPhotos ? (
-                <Box
-                  ref={swipeRef}
-                  className="viewer"
-                  sx={{
-                    position: "relative",
-                    aspectRatio: { xs: "9 / 16", sm: "3 / 4" },
-                    width: "100%",
-                    maxWidth: { xs: 360, sm: 420, md: 480 },
-                    mx: { xs: "auto", md: 0 },
-                  }}
-                  aria-label="Galería del menú (vertical), una imagen a la vez"
-                >
-                  <img src={menuPhotos[idx]} alt={`Plato ${idx + 1} de ${menuPhotos.length}`} loading="lazy" />
-                  {menuPhotos.length > 1 && (
-                    <>
-                      <button className="nav-btn nav-left" onClick={prev} aria-label="Anterior">
-                        <ChevronLeftIcon />
-                      </button>
-                      <button className="nav-btn nav-right" onClick={next} aria-label="Siguiente">
-                        <ChevronRightIcon />
-                      </button>
-                      <div className="dots" role="tablist" aria-label="Posición de la galería">
-                        {menuPhotos.map((_, i) => (
-                          <div
-                            key={i}
-                            className={`dot ${i === idx ? "active" : ""}`}
-                            role="tab"
-                            aria-selected={i === idx}
-                            aria-label={`Ver imagen ${i + 1}`}
-                            onClick={() => setIdx(i)}
-                          />
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </Box>
-              ) : (
-                <Box sx={{ opacity: .7, color: "white" }}>Pronto fotos del menú…</Box>
-              )}
-            </Grid>
           </Grid>
         </Box>
       </Box>

@@ -22,7 +22,7 @@ export default function App() {
   const [loading, setLoading] = useState(true)
 
   const countdown = useMemo(() => {
-    const target = new Date('2025-12-06T12:30:00')
+    const target = new Date('2027-02-06T12:30:00')
     const diff = Math.max(0, target - now)
     return {
       days: Math.floor(diff / 86400000),
@@ -31,12 +31,24 @@ export default function App() {
     }
   }, [now])
 
+  const religiousCeremony = {
+    date: "Sábado 6 de febrero de 2027",
+    time: "12:30 PM",
+    addressText: "Parroquia de la Virgen de la Soledad, Fundadores 205, Centro, 71980 Puerto Escondido, Oax., México",
+    placeUrl: "https://www.google.com/maps/search/?api=1&query=Parroquia%20de%20la%20Virgen%20de%20la%20Soledad%20Fundadores%20205%20Centro%2071980%20Puerto%20Escondido%20Oax.%20M%C3%A9xico",
+    icsStart: "20270206T123000",
+    icsEnd: "20270206T140000",
+    icsSummary: "Boda religiosa — Aidali y Jorge",
+    icsDescription: "Boda religiosa",
+    icsLocation: "Parroquia de la Virgen de la Soledad, Fundadores 205, Centro, 71980 Puerto Escondido, Oax., México",
+  };
+
   const whatsappUrl = useMemo(() => {
     const msg =
-      `Hola, quiero confirmar mi asistencia a la ceremonia civil.` +
-      `\nFecha: ${cfg?.date || ""}` +
-      `\nHora: 12:30 PM` +
-      `\nDirección: Av. 5 de Mayo 201, San Miguel, Centro San Andrés Cholula, 72810 San Andrés Cholula, Pue` +
+      `Hola, quiero confirmar mi asistencia a la ceremonia religiosa.` +
+      `\nFecha: ${religiousCeremony.date}` +
+      `\nHora: ${religiousCeremony.time}` +
+      `\nDirección: ${religiousCeremony.addressText}` +
       `\n\nNombre: ` +
       `\nAcompañantes: `;
     return `https://wa.me/522229995285?text=${encodeURIComponent(msg)}`;
@@ -44,7 +56,7 @@ export default function App() {
 
   const shareUrl = useMemo(() => {
     const url = encodeURIComponent(window.location.href)
-    const msg = encodeURIComponent('¡Estás invitad@ a nuestra boda civil!')
+    const msg = encodeURIComponent('¡Estás invitad@ a nuestra boda religiosa!')
     return `https://wa.me/?text=${msg}%20${url}`
   }, [])
 
@@ -70,18 +82,7 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth' })
   }
 
-  const buffetPhotos = [
-    "/img/menu/menu_1.jpg",
-    "/img/menu/menu_2.jpg",
-    "/img/menu/menu_3.jpg",
-    "/img/menu/menu_4.jpg",
-    "/img/menu/menu_5.jpg",
-    "/img/menu/menu_6.jpg",
-    "/img/menu/menu_7.jpg",
-    "/img/menu/menu_8.jpg",
-    "/img/menu/menu_9.jpg",
-  ];
-  const target = new Date('2025-12-06T12:00:00-06:00  ')
+  const target = new Date('2027-02-06T12:00:00-06:00')
   const t = setInterval(() => setNow(new Date()), 1000)
   return (
     <>
@@ -89,35 +90,34 @@ export default function App() {
       <Preloader loading={loading} minShowMs={2000} />
 
       {/* Contenido completo siempre renderizado */}
-      <Hero
+        <Hero
         cfg={{
           heroImage: "./public/foto_1.jpg", // ← tu foto sigue intacta
           couple: "A & J",
-          date: "Sábado 6 de diciembre, 2025",
+          date: "Sábado 6 de febrero, 2027",
           time: "12:30 PM",
         }}
         countdown={countdown}
         targetId="ceremonia"
       />
       <Container maxWidth="md" sx={{ pb: 6 }}>
-        <CeremonyCard cfg={cfg} whatsappUrl={whatsappUrl} />
+        <CeremonyCard cfg={religiousCeremony} whatsappUrl={whatsappUrl} />
 
 
         <ReceptionCard
           cfg={{
-            venueName: "La Casa de Frida — 5 de Mayo",
-            addressText: "Av. 5 de Mayo 201, San Miguel, Centro San Andrés Cholula, 72810 San Andrés Cholula, Pue",
-            placeUrl: "https://www.google.com/maps/place/La+Casa+de+Frida...@19.0520351,-98.2991849,17z",
+            venueName: "EL COSTE",
+            addressText: "Av. Del Morro S/N, Marinero, 70934 Puerto Escondido, Oax.",
+            placeUrl: "https://www.google.com/maps/search/?api=1&query=Av.%20Del%20Morro%20S%2FN%2C%20Marinero%2C%2070934%20Puerto%20Escondido%2C%20Oax.",
             receptionTime: "3:00 PM",
             pricePerPerson: 300,
             depositDeadline: "15 de noviembre",
             coverUrl: "/casa_frida.jpg",
-            menuPhotos: buffetPhotos,
           }}
         />
         <ReligiousCard
           ceremony={{
-            date: "Febrero 2027",
+            date: "Sábado 6 de febrero de 2027",
             church: "Parroquia de la Virgen de la Soledad",
             address: "Fundadores 205, Centro, 71980 Puerto Escondido, Oax.",
             notes: "Boda destino en la costa. Publicaremos horarios y logística completa pronto.",

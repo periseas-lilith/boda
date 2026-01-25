@@ -18,17 +18,31 @@ import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
  *   coverUrl?: string,
  *   mapsUrl?: string,      // opcional: link para "Abrir en Google Maps"
  *   embedUrl?: string,     // opcional: src de "Insertar un mapa" (pb=...)
- *   placeUrl?: string      // opcional: URL tipo /maps/place/...@lat,long,zoom
+ *   placeUrl?: string,     // opcional: URL tipo /maps/place/...@lat,long,zoom
+ *   addressText?: string,
+ *   icsStart?: string,     // opcional: YYYYMMDDTHHmmss
+ *   icsEnd?: string,       // opcional: YYYYMMDDTHHmmss
+ *   icsSummary?: string,
+ *   icsDescription?: string,
+ *   icsLocation?: string
  * }
  */
 
-function makeIcsUrl() {
-  const dtStart = '20251206T120000'
-  const dtEnd = '20251206T133000'
+function makeIcsUrl({
+  dtStart,
+  dtEnd,
+  summary,
+  description,
+  location
+}) {
+  if (!dtStart || !dtEnd) return null;
   const ics = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invitacion React//ES', 'BEGIN:VEVENT',
-    'UID:boda-civil-aidali-jorge', 'SUMMARY:Boda civil — Aidali y Jorge',
-    'DTSTART:' + dtStart, 'DTEND:' + dtEnd, 'DESCRIPTION:Boda civil y recepción', 'LOCATION:Nuestra casa', 'END:VEVENT', 'END:VCALENDAR'
+    'UID:boda-religiosa-aidali-jorge', `SUMMARY:${summary || "Boda religiosa — Aidali y Jorge"}`,
+    'DTSTART:' + dtStart, 'DTEND:' + dtEnd,
+    `DESCRIPTION:${description || "Boda religiosa"}`,
+    `LOCATION:${location || "Por confirmar"}`,
+    'END:VEVENT', 'END:VCALENDAR'
   ].join('\n')
   return URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }))
 }
@@ -36,7 +50,8 @@ function makeIcsUrl() {
 export default function CeremonyParallax({ cfg = {} }) {
   // Texto solicitado:
   const addressText =
-    "Tierra Blanca 3C, Bello Horizonte, 72735 Heroica Puebla de Zaragoza, Pue., México";
+    cfg.addressText ||
+    "Parroquia de la Virgen de la Soledad, Fundadores 205, Centro, 71980 Puerto Escondido, Oax., México";
 
   // Si no proporcionas coverUrl, uso una de stock
   const coverUrl =
@@ -85,14 +100,24 @@ export default function CeremonyParallax({ cfg = {} }) {
   // WhatsApp confirmación
   const whatsappUrl = useMemo(() => {
     const msg =
-      `Hola, quiero confirmar mi asistencia a la ceremonia civil.` +
+      `Hola, quiero confirmar mi asistencia a la ceremonia religiosa.` +
       `\nFecha: ${cfg?.date || ""}` +
-      `\nHora: 12:30 PM` +
+      `\nHora: ${cfg?.time || "Por confirmar"}` +
       `\nDirección: ${addressText}` +
       `\n\nNombre: ` +
       `\nAcompañantes: `;
     return `https://wa.me/522229995285?text=${encodeURIComponent(msg)}`;
   }, [cfg?.date, cfg?.time]);
+
+  const icsUrl = useMemo(() => {
+    return makeIcsUrl({
+      dtStart: cfg.icsStart,
+      dtEnd: cfg.icsEnd,
+      summary: cfg.icsSummary,
+      description: cfg.icsDescription,
+      location: cfg.icsLocation || addressText
+    });
+  }, [cfg.icsStart, cfg.icsEnd, cfg.icsSummary, cfg.icsDescription, cfg.icsLocation, addressText]);
 
   return (
     <section id="ceremonia" style={{ margin: 0, padding: 0 }}>
@@ -183,7 +208,7 @@ export default function CeremonyParallax({ cfg = {} }) {
                   variant="overline"
                   sx={{ letterSpacing: 2, color: "rgba(255,255,255,.9)" }}
                 >
-                  Ceremonia civil
+                  Ceremonia religiosa
                 </Typography>
               </Box>
 
@@ -198,7 +223,7 @@ export default function CeremonyParallax({ cfg = {} }) {
                   mb: 2,
                 }}
               >
-                Detalles de la ceremonia
+                Detalles de la ceremonia religiosa
               </Typography>
 
               <Box sx={{ display: "grid", gap: 1.25, color: "rgba(255,255,255,.95)" }}>
@@ -235,13 +260,15 @@ export default function CeremonyParallax({ cfg = {} }) {
                 >
                   Abrir en Google Maps
                 </Button>
-                <Button href={makeIcsUrl()} download variant="outlined"
-                  sx={{
-                    borderColor: "rgba(255,255,255,.6)",
-                    color: "white",
-                    "&:hover": { borderColor: "white", background: "rgba(255,255,255,.08)" },
-                  }}
-                >Agregar al calendario</Button>
+                {icsUrl && (
+                  <Button href={icsUrl} download variant="outlined"
+                    sx={{
+                      borderColor: "rgba(255,255,255,.6)",
+                      color: "white",
+                      "&:hover": { borderColor: "white", background: "rgba(255,255,255,.08)" },
+                    }}
+                  >Agregar al calendario</Button>
+                )}
                 <Button
                   href={whatsappUrl}
                   target="_blank"
@@ -264,7 +291,7 @@ export default function CeremonyParallax({ cfg = {} }) {
       <Box sx={{ width: "100%", height: { xs: "65vh", md: "75vh" }, position: "relative" }}>
         <Box
           component="iframe"
-          title="Mapa de la ceremonia"
+          title="Mapa de la ceremonia religiosa"
           src={mapEmbedSrc}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"

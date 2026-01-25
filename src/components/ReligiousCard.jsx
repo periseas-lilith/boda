@@ -149,22 +149,6 @@ export default function ReligiousCard({
               </Typography>
             </Box>
           </Box>
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 1.25,
-              flexWrap: "wrap",
-              marginTop: 3
-            }}
-          >
-            <Button href="#detalles-religiosa" variant="outlined" className="cta">
-              Ver información completa
-            </Button>
-          </Box>
-
-
           <Box sx={{ height: 10 }} />
         </Box>
       </Card>

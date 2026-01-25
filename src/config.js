@@ -1,6 +1,6 @@
 const cfg = {
   couple: 'Aidali & Jorge',
-  date: 'Sábado 6 de diciembre de 2025',
+  date: 'Sábado 6 de febrero de 2027',
   time: '12:30 p.m.',
   receptionTime: '2:30 p.m.',
   ceremonyPlace: 'Nuestra casa (dirección aquí)',

@@ -235,7 +235,7 @@ export default function Hero({ cfg, countdown, targetId = "ceremonia" }) {
       {/* Contenido principal */}
       <div className="hero-headline">
         <h1 className="script h-names">{cfg.couple}</h1>
-        <p className="serif h-sub">Nuestra boda civil</p>
+        <p className="serif h-sub">Nuestra boda religiosa</p>
         <p className="serif h-date">{cfg.date} • {cfg.time}</p>
       </div>
 
