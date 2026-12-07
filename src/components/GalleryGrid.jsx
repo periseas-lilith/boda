@@ -27,7 +27,7 @@ export default function GalleryShowcasePro({
     layout === "auto" ? (hasVideo ? "video3" : "collage5") : layout;
 
   const pics = useMemo(() => {
-    if (resolvedLayout === "video3") return images.slice(0, 3);
+    if (resolvedLayout === "video3") return images;
     if (resolvedLayout === "collage5") return images.slice(0, 5);
     return images.slice(0, 5);
   }, [images, resolvedLayout]);
@@ -44,8 +44,13 @@ export default function GalleryShowcasePro({
   }, [resolvedLayout, hasVideo, video, pics]);
 
   const [open, setOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const inlineVideoRef = useRef(null);
+  const playInline = async () => {
+    try { await inlineVideoRef.current?.play(); } catch { openAt(0); }
+  };
   const [cursor, setCursor] = useState(0);
-  const openAt = (i) => { setCursor(i); setOpen(true); };
+  const openAt = (i) => { inlineVideoRef.current?.pause(); setCursor(i); setOpen(true); };
   const closeLB = () => setOpen(false);
   const total = itemsLB.length;
   const next = useCallback(() => setCursor((c) => (c + 1) % total), [total]);
@@ -262,6 +267,58 @@ export default function GalleryShowcasePro({
           .gv-c { grid-column: 3 / span 2; grid-row: 5 / span 2; }
           .gv-d { grid-column: 1 / span 4; grid-row: 7 / span 2; }
         }
+
+        /* Full-width backdrop, natural photo proportions and explicit video affordance. */
+        .gal-stage {
+          width: 100vw;
+          max-width: none;
+          margin-inline: calc(50% - 50vw) !important;
+          box-sizing: border-box;
+          isolation: isolate;
+          padding: clamp(24px, 4vw, 64px) 0;
+          background: linear-gradient(145deg,#20364b,#435c70 55%,#233545);
+        }
+        .gal-stage .bg-image { inset: -32px; filter: blur(28px) saturate(.85) brightness(.75); opacity:.36; }
+        .gal-stage .gal { width:100%; box-sizing:border-box; padding-inline:clamp(16px,3vw,36px); gap:clamp(12px,2vw,24px); }
+        .gal-stage .tile { margin:0; min-width:0; }
+        .gal-stage .g-video3 { grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:auto; align-items:start; }
+        .gal-stage .g-video3 > .tile { grid-column:auto; grid-row:auto; }
+        .gal-stage .g-video3 > .gv-video { grid-column:1/-1; grid-row:auto; width:100%; max-width:840px; justify-self:center; }
+        .gal-stage .g-video3 > .tile:not(.gv-video) { background:rgba(12,20,30,.35); }
+        .gal-stage .g-video3 > .tile:not(.gv-video) img {
+          width:100%; height:auto; object-fit:contain; transform:none; filter:none;
+        }
+        .gal-stage .g-video3 > .tile:not(.gv-video):hover img { transform:none; }
+        .gal-stage .gv-video video {
+          width:100%; height:auto; max-height: min(72svh, 760px);
+          object-fit:contain; background:#101820; transform:none; filter:none;
+        }
+        .gal-stage .gv-video:hover video { transform:none; filter:none; }
+        .gal-stage .shade { pointer-events:none; }
+        .gal-stage .gv-video .shade { display:none; }
+        .gal-stage .video-play {
+          position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+          z-index:4; display:flex; align-items:center; gap:10px; padding:14px 22px;
+          border:1px solid #ffffffaa; border-radius:999px; background:#15283de8;
+          color:white; font:600 15px/1.2 system-ui,sans-serif; cursor:pointer;
+          box-shadow:0 6px 28px #0007;
+        }
+        .gal-stage .video-play svg { width:24px; height:24px; fill:currentColor; }
+        .gal-stage .video-play:hover { background:#294762; }
+        .gal-stage .video-play:focus-visible { outline:3px solid white; outline-offset:4px; }
+        .gal-stage .gv-video .badge { pointer-events:none; font-weight:600; }
+        .gal-stage .lb-wrap { z-index:1500; }
+        .gal-stage .lb-frame { overflow:auto; max-height:94svh; }
+        .gal-stage .lb-media { width:100%; height:auto; max-height:70svh; object-fit:contain; }
+        .gal-stage .lb-actions { position:static; transform:none; justify-content:center; border-radius:0; }
+        .gal-stage .filmstrip { position:static; transform:none; justify-content:flex-start; margin:0 auto; }
+        @media(max-width:700px) {
+          .gal-stage .g-video3 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+          .gal-stage .gv-video video { max-height:65svh; }
+        }
+        @media(prefers-reduced-motion:reduce) {
+          .gal-stage::before,.gal-stage::after { animation:none!important; }
+        }
         @keyframes fadeIn { from{opacity:0} to{opacity:1} }
       `}</style>
 
@@ -278,10 +335,16 @@ export default function GalleryShowcasePro({
       {/* GRID */}
       <div className={`gal ${resolvedLayout === "video3" ? "g-video3" : resolvedLayout === "focus" ? "g-focus" : "g-collage5"}`}>
         {resolvedLayout === "video3" && hasVideo && (
-          <figure className="tile gv-video" onClick={() => openAt(0)} role="button" aria-label="Abrir video">
-            <video src={video.src} poster={video.poster} controls playsInline preload="metadata" onClick={(event) => event.stopPropagation()} />
-            <div className="shade" />
-            <figcaption className="badge">Video</figcaption>
+          <figure className="tile gv-video">
+            <video ref={inlineVideoRef} src={video.src} poster={video.poster} controls playsInline preload="metadata"
+              onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
+            {!playing && (
+              <button type="button" className="video-play" onClick={playInline} aria-label="Reproducir video de los novios">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+                Reproducir video
+              </button>
+            )}
+            <figcaption className="badge">Video de los novios</figcaption>
             {video.caption && <div className="caption">{video.caption}</div>}
           </figure>
         )}
