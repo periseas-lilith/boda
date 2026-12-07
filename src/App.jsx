@@ -22,7 +22,7 @@ export default function App() {
   const [loading, setLoading] = useState(true)
 
   const countdown = useMemo(() => {
-    const target = new Date('2027-02-06T16:00:00')
+    const target = new Date('2027-02-06T13:00:00-06:00')
     const diff = Math.max(0, target - now)
     return {
       days: Math.floor(diff / 86400000),
@@ -33,11 +33,10 @@ export default function App() {
 
   const religiousCeremony = {
     date: "Sábado 6 de febrero de 2027",
-    time: "4:00 PM",
+    time: "1:00 PM",
     addressText: "Parroquia de la Virgen de la Soledad, Fundadores 205, Centro, 71980 Puerto Escondido, Oax., México",
     placeUrl: "https://www.google.com/maps/search/?api=1&query=Parroquia%20de%20la%20Virgen%20de%20la%20Soledad%20Fundadores%20205%20Centro%2071980%20Puerto%20Escondido%20Oax.%20M%C3%A9xico",
-    icsStart: "20270206T123000",
-    icsEnd: "20270206T140000",
+    icsStart: "20270206T130000",
     icsSummary: "Boda religiosa — Aidali y Jorge",
     icsDescription: "Boda religiosa",
     icsLocation: "Parroquia de la Virgen de la Soledad, Fundadores 205, Centro, 71980 Puerto Escondido, Oax., México",
@@ -82,8 +81,6 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth' })
   }
 
-  const target = new Date('2027-02-06T12:00:00-06:00')
-  const t = setInterval(() => setNow(new Date()), 1000)
   return (
     <>
       {/* Loader de paneles (cubre y abre) */}
@@ -95,18 +92,29 @@ export default function App() {
           heroImage: "/foto_1.jpg",
           couple: "A & J",
           date: "Sábado 6 de febrero, 2027",
-          time: "04:00 PM",
+          time: "01:00 PM",
         }}
         countdown={countdown}
         targetId="ceremonia"
       />
       <Container maxWidth="md" sx={{ pb: 6 }}>
         <CeremonyCard cfg={religiousCeremony} whatsappUrl={whatsappUrl} />
+        <section id="convivencia" style={{ margin: 0, padding: "clamp(24px, 5vw, 64px) 16px", background: "linear-gradient(135deg, rgba(28,49,68,.86), rgba(59,85,112,.68)), url(/img/hotel/h1.jpg) center/cover", color: "#fff", width: "100vw", marginInline: "calc(50% - 50vw)", boxSizing: "border-box" }}>
+          <div style={{ maxWidth: 1120, margin: "auto", padding: "clamp(20px, 4vw, 48px)", background: "rgba(255,255,255,.14)", border: "1px solid rgba(255,255,255,.35)", borderRadius: 20, backdropFilter: "blur(10px)", boxSizing: "border-box" }}>
+            <p style={{ letterSpacing: 2, textTransform: "uppercase" }}>Convivencia previa a la recepción</p>
+            <h2 className="serif">Hotel El Mirador · Área de albercas</h2>
+            <p><strong>Sábado 6 de febrero de 2027 · 3:30 PM</strong></p>
+            <p>Pequeña convivencia en el área de albercas del hotel.</p>
+            <p><strong>Dirección:</strong> Carretera Costera del Pacífico 113 Centro, Supermanzana Sector, Hidalgo, 71980 Puerto Escondido, Oax.</p>
+            <Button href="https://www.google.com/maps/search/?api=1&query=Hotel%20El%20Mirador%20Carretera%20Costera%20del%20Pac%C3%ADfico%20113%20Puerto%20Escondido" target="_blank" rel="noopener noreferrer" variant="outlined" sx={{ color: "white", borderColor: "white" }}>Abrir en Google Maps</Button>
+          </div>
+        </section>
         <ReceptionCard
           cfg={{
-            venueName: "La Terraza",
-            addressText: "Av. Del Morro S/N, Marinero, 70934 Puerto Escondido, Oax.",
-            placeUrl: "https://maps.app.goo.gl/EenEV9thnGf4JAjL9?g_st=aw",
+            venueName: "Restaurante La Terraza Zicatela",
+            receptionTime: "5:00 PM",
+            addressText: "Av. Del Morro 15, Playa Zicatela, 70934 Puerto Escondido, Oax.",
+            placeUrl: "https://www.google.com/maps/search/?api=1&query=Restaurante%20La%20Terraza%20Zicatela%20Av.%20Del%20Morro%2015%20Puerto%20Escondido",
             coverUrl: "/casa_frida.jpg",
           }}
         />
@@ -115,7 +123,7 @@ export default function App() {
             date: "Sábado 6 de febrero de 2027.",
             church: "Parroquia de la Virgen de la Soledad",
             address: "Fundadores 205, Centro, 71980 Puerto Escondido, Oax.",
-            notes: "Boda destino en la costa. Publicaremos horarios y logística completa pronto.",
+            notes: "Boda destino en la costa: ceremonia religiosa a la 1:00 PM, convivencia en el Hotel El Mirador a las 3:30 PM y recepción con ceremonia simbólica a las 5:00 PM.",
           }}
           packages={[
             { name: "Estándar · 1 cama matrimonial", capacity: "Hasta 2 personas", price: 0 }, // ← pon $ aquí
