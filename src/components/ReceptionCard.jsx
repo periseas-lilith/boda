@@ -19,7 +19,7 @@ export default function ReceptionShowcase({ cfg = {} }) {
     depositDeadline = "—",
     mapReception,
     venueName = "EL COSTE",
-    coverUrl = "/casa_frida.jpeg",
+    coverUrl = "/terraza.jpeg",
     // Pasa aquí tu dirección:
     addressText = "Av. Del Morro S/N, Marinero, 70934 Puerto Escondido, Oax.",
     placeUrl,   // opcional: URL de Google Maps tipo /maps/place/...@lat,lng,zoom
