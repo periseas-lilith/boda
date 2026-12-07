@@ -248,12 +248,12 @@ export default function Hero({ cfg, countdown, targetId = "ceremonia" }) {
 
       {/* CTA */}
       <div className="scroll-cta">
-        <button className="cta-ghost" onClick={handleGo} aria-label="Ver detalles de la ceremonia">
+        <button className="cta-ghost" onClick={handleGo} aria-label="Ver itinerario de la boda">
           <svg className="mouse-ico" width="22" height="32" viewBox="0 0 22 32" fill="none" aria-hidden>
             <rect x="1.5" y="1.5" rx="10" width="19" height="29" stroke="currentColor" strokeWidth="3" />
             <circle className="wheel" cx="11" cy="9" r="2" fill="currentColor" />
           </svg>
-          <span className="cta-label">Ver detalles</span>
+          <span className="cta-label">Ver itinerario</span>
         </button>
         <div className="scroll-cue" />
       </div>
