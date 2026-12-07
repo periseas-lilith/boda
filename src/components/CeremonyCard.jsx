@@ -35,11 +35,11 @@ function makeIcsUrl({
   description,
   location
 }) {
-  if (!dtStart || !dtEnd) return null;
+  if (!dtStart) return null;
   const ics = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invitacion React//ES', 'BEGIN:VEVENT',
     'UID:boda-religiosa-aidali-jorge', `SUMMARY:${summary || "Boda religiosa — Aidali y Jorge"}`,
-    'DTSTART:' + dtStart, 'DTEND:' + dtEnd,
+    'DTSTAMP:20261207T000000Z', 'DTSTART;TZID=America/Mexico_City:' + dtStart, ...(dtEnd ? ['DTEND;TZID=America/Mexico_City:' + dtEnd] : []),
     `DESCRIPTION:${description || "Boda religiosa"}`,
     `LOCATION:${location || "Por confirmar"}`,
     'END:VEVENT', 'END:VCALENDAR'
