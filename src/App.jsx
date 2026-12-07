@@ -125,14 +125,27 @@ export default function App() {
             </div>
           </div>
           <style>{`
-            .wedding-itinerary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px;position:relative}
-            .wedding-itinerary-card{box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.87);border:1px solid #c5d4df;border-radius:20px;padding:28px 20px;box-shadow:0 10px 26px #3b557012}
-            .wedding-itinerary-icon{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:#edf3f7;color:#947347;border:1px solid #d6c5a5}
-            .wedding-itinerary-time{font-size:26px;font-weight:700;margin:14px 0 4px;color:#3b5570}
+            .wedding-itinerary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:40px auto 0;position:relative;max-width:1040px}
+            .wedding-itinerary::before{content:"";position:absolute;top:35px;left:16.666%;right:16.666%;height:2px;background:linear-gradient(90deg,#b08d57,#8fa9bd,#b08d57)}
+            .wedding-itinerary-card{position:relative;box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:center;padding:0 12px 16px}
+            .wedding-itinerary-icon{position:relative;z-index:1;display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:#f7f8f7;color:#947347;border:1px solid #b08d57;box-shadow:0 0 0 7px #eaf0f2;box-sizing:border-box}
+            .wedding-itinerary-time{font-size:26px;font-weight:700;margin:20px 0 4px;color:#3b5570}
             .wedding-itinerary-card h3{font-size:22px;margin:6px 0 10px}
             .wedding-itinerary-card p{line-height:1.55}
-            .wedding-itinerary-address{font-size:14px;margin-bottom:24px;overflow-wrap:anywhere}
-            @media(max-width:700px){.wedding-itinerary{grid-template-columns:1fr;gap:16px}.wedding-itinerary-card{padding:24px 18px}}
+            .wedding-itinerary-address{font-size:14px;margin:0 0 18px;overflow-wrap:anywhere}
+            .wedding-itinerary-card > p:not(.wedding-itinerary-time):not(.wedding-itinerary-address){margin:4px 0 10px}
+            @media(max-width:700px){
+              .wedding-itinerary{display:flex;flex-direction:column;gap:0;max-width:480px;margin-top:30px;text-align:left}
+              .wedding-itinerary::before{top:24px;bottom:32px;left:25px;right:auto;width:2px;height:auto;background:linear-gradient(#b08d57,#8fa9bd,#b08d57)}
+              .wedding-itinerary-card{align-items:flex-start;padding:0 0 32px 72px;text-align:left}
+              .wedding-itinerary-card:last-child{padding-bottom:0}
+              .wedding-itinerary-icon{position:absolute;top:0;left:0;width:52px;height:52px;box-shadow:0 0 0 5px #eaf0f2}
+              .wedding-itinerary-icon svg{width:28px;height:28px}
+              .wedding-itinerary-time{font-size:23px;margin:4px 0 4px}
+              .wedding-itinerary-card h3{font-size:20px;margin:4px 0 8px}
+              .wedding-itinerary-address{font-size:13px;margin-bottom:12px}
+              .wedding-itinerary-card .MuiButton-root{font-size:12px;max-width:100%;white-space:normal;text-align:left}
+            }
           `}</style>
         </section>
         <CeremonyCard cfg={religiousCeremony} whatsappUrl={whatsappUrl} />
