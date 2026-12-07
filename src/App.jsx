@@ -165,7 +165,7 @@ export default function App() {
             receptionTime: "5:00 PM",
             addressText: "Av. Del Morro 15, Playa Zicatela, 70934 Puerto Escondido, Oax.",
             placeUrl: "https://www.google.com/maps/search/?api=1&query=Restaurante%20La%20Terraza%20Zicatela%20Av.%20Del%20Morro%2015%20Puerto%20Escondido",
-            coverUrl: "/casa_frida.jpg",
+            coverUrl: "/casa_frida.jpeg",
           }}
         />
         <ReligiousCard
