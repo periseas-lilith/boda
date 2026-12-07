@@ -77,14 +77,14 @@ export default function ReceptionShowcase({ cfg = {} }) {
           inset: -24px;
           z-index: 0;
           background: url('${coverUrl}') center 48% / cover no-repeat;
-          filter: blur(10px);
+          filter: blur(5px);
           transform: scale(1.04);
           pointer-events: none;
         }
         .recep-hero::after{
           content:"";
           position:absolute; inset:0; z-index:1; pointer-events:none;
-          background: linear-gradient(180deg, rgba(17,17,23,.25), rgba(17,17,23,.48));
+          background: linear-gradient(180deg, rgba(17,17,23,.17), rgba(17,17,23,.34));
         }
         .glass-panel{
           position: relative; z-index: 2;
