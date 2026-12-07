@@ -1,9 +1,9 @@
 const cfg = {
   couple: 'Aidali & Jorge',
   date: 'Sábado 6 de febrero de 2027',
-  time: '4:00 p.m.',
-  receptionTime: '2:30 p.m.',
-  ceremonyPlace: 'Nuestra casa (dirección aquí)',
+  time: '1:00 p.m.',
+  receptionTime: '5:00 p.m.',
+  ceremonyPlace: 'Parroquia de la Virgen de la Soledad, Fundadores 205, Centro, 71980 Puerto Escondido, Oax.',
   pricePerPerson: 300,
   depositDeadline: '6 de noviembre',
   mapCeremony: 'https://maps.google.com',
