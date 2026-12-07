@@ -19,7 +19,7 @@ export default function ReceptionShowcase({ cfg = {} }) {
     depositDeadline = "—",
     mapReception,
     venueName = "EL COSTE",
-    coverUrl = "/casa_frida.jpg",
+    coverUrl = "/casa_frida.jpeg",
     // Pasa aquí tu dirección:
     addressText = "Av. Del Morro S/N, Marinero, 70934 Puerto Escondido, Oax.",
     placeUrl,   // opcional: URL de Google Maps tipo /maps/place/...@lat,lng,zoom
@@ -67,19 +67,24 @@ export default function ReceptionShowcase({ cfg = {} }) {
       <style>{`
         .recep-hero{
           position: relative;
-          background-image:
-            radial-gradient(1000px 500px at 8% -10%, rgba(81, 81, 81, 0.25), transparent 30%),
-            radial-gradient(900px 460px at 108% 10%, rgba(85, 85, 85, 0.16), transparent 20%),
-            url('${coverUrl}');
-          background-size: cover;
-          background-position: center;
-          background-attachment: fixed;
+          isolation: isolate;
+          background: #302820;
           overflow: hidden;
+        }
+        #recepcion .recep-hero::before {
+          content: "";
+          position: absolute;
+          inset: -24px;
+          z-index: 0;
+          background: url('${coverUrl}') center 48% / cover no-repeat;
+          filter: blur(10px);
+          transform: scale(1.04);
+          pointer-events: none;
         }
         .recep-hero::after{
           content:"";
-          position:absolute; inset:0;
-          background: linear-gradient(180deg, rgba(17,17,23,.30), rgba(17,17,23,.55));
+          position:absolute; inset:0; z-index:1; pointer-events:none;
+          background: linear-gradient(180deg, rgba(17,17,23,.25), rgba(17,17,23,.48));
         }
         .glass-panel{
           position: relative; z-index: 2;
