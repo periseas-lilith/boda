@@ -95,9 +95,46 @@ export default function App() {
           time: "01:00 PM",
         }}
         countdown={countdown}
-        targetId="ceremonia"
+        targetId="itinerario"
       />
       <Container maxWidth="md" sx={{ pb: 6 }}>
+        <section id="itinerario" aria-labelledby="itinerario-titulo" style={{ width:"100vw", marginInline:"calc(50% - 50vw)", boxSizing:"border-box", padding:"clamp(32px, 6vw, 80px) 16px", background:"linear-gradient(145deg,#eaf3f8,#f6f0e5)", color:"#3b5570" }}>
+          <div style={{maxWidth:1120,margin:"auto",textAlign:"center"}}>
+            <p style={{letterSpacing:3,textTransform:"uppercase",fontSize:13,color:"#82663d"}}>Nuestro gran día</p>
+            <h2 id="itinerario-titulo" className="serif" style={{fontSize:"clamp(30px,5vw,48px)",margin:"0 0 8px"}}>Itinerario de la boda</h2>
+            <p>Sábado 6 de febrero de 2027 · Puerto Escondido, Oaxaca</p>
+            <div className="wedding-itinerary">
+              {[
+                { time:"1:00 PM", icon:"church", title:"Ceremonia religiosa", venue:"Parroquia de la Virgen de la Soledad", address:"Fundadores 205, Centro, 71980 Puerto Escondido, Oax.", anchor:"#ceremonia" },
+                { time:"3:30 PM", icon:"pool", title:"Convivencia", venue:"Hotel El Mirador · Área de albercas", address:"Carretera Costera del Pacífico 113 Centro, Supermanzana Sector, Hidalgo, 71980 Puerto Escondido, Oax.", anchor:"#convivencia" },
+                { time:"5:00 PM", icon:"heart", title:"Recepción y ceremonia simbólica", venue:"Restaurante La Terraza Zicatela", address:"Av. Del Morro 15, Playa Zicatela, 70934 Puerto Escondido, Oax.", anchor:"#recepcion" },
+              ].map((item) => (
+                <article key={item.anchor} className="wedding-itinerary-card">
+                  <div className="wedding-itinerary-icon">
+                    <svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      {item.icon === "church" ? <path d="M24 3v13M19 8h10M9 25l15-12 15 12v19H9zM20 44V32q4-7 8 0v12"/> : item.icon === "pool" ? <><path d="M13 29V10a5 5 0 0 1 10 0v19M23 16h-10M23 23H13M29 29V10a5 5 0 0 1 10 0M3 34q5-5 10 0t10 0 10 0 10 0M3 42q5-5 10 0t10 0 10 0 10 0"/></> : <path d="M24 41 7 24C-4 9 15 1 24 15 33 1 52 9 41 24Z"/>}
+                    </svg>
+                  </div>
+                  <p className="wedding-itinerary-time">{item.time}</p>
+                  <h3 className="serif">{item.title}</h3>
+                  <p><strong>{item.venue}</strong></p>
+                  <p className="wedding-itinerary-address">{item.address}</p>
+                  <Button href={item.anchor} variant="outlined" sx={{mt:"auto",color:"#3b5570",borderColor:"#8fa9bd"}}>Ver detalles y ubicación</Button>
+                </article>
+              ))}
+            </div>
+          </div>
+          <style>{`
+            .wedding-itinerary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px;position:relative}
+            .wedding-itinerary-card{box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.87);border:1px solid #c5d4df;border-radius:20px;padding:28px 20px;box-shadow:0 10px 26px #3b557012}
+            .wedding-itinerary-icon{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:#edf3f7;color:#947347;border:1px solid #d6c5a5}
+            .wedding-itinerary-time{font-size:26px;font-weight:700;margin:14px 0 4px;color:#3b5570}
+            .wedding-itinerary-card h3{font-size:22px;margin:6px 0 10px}
+            .wedding-itinerary-card p{line-height:1.55}
+            .wedding-itinerary-address{font-size:14px;margin-bottom:24px;overflow-wrap:anywhere}
+            @media(max-width:700px){.wedding-itinerary{grid-template-columns:1fr;gap:16px}.wedding-itinerary-card{padding:24px 18px}}
+          `}</style>
+        </section>
         <CeremonyCard cfg={religiousCeremony} whatsappUrl={whatsappUrl} />
         <section id="convivencia" style={{ margin: 0, padding: "clamp(24px, 5vw, 64px) 16px", background: "linear-gradient(135deg, rgba(28,49,68,.86), rgba(59,85,112,.68)), url(/img/hotel/h1.jpg) center/cover", color: "#fff", width: "100vw", marginInline: "calc(50% - 50vw)", boxSizing: "border-box" }}>
           <div style={{ maxWidth: 1120, margin: "auto", padding: "clamp(20px, 4vw, 48px)", background: "rgba(255,255,255,.14)", border: "1px solid rgba(255,255,255,.35)", borderRadius: 20, backdropFilter: "blur(10px)", boxSizing: "border-box" }}>
