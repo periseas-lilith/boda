@@ -9,7 +9,7 @@ export default function Hero({ cfg, countdown, targetId = "ceremonia" }) {
 
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY * 0.25;
+      const y = window.innerWidth <= 700 ? 0 : Math.min(window.scrollY, bgRef.current?.parentElement?.offsetHeight || 0) * 0.10;
       if (bgRef.current) bgRef.current.style.transform = `translate3d(0, ${y}px, 0) scale(1.05)`;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -24,7 +24,7 @@ export default function Hero({ cfg, countdown, targetId = "ceremonia" }) {
   const d = useMemo(() => countdown || { days: 0, hours: 0, minutes: 0 }, [countdown]);
 
   return (
-    <section className="hero">
+    <section className="hero wedding-cover">
       <style>{`
         .hero{
           position: relative;
@@ -224,6 +224,64 @@ export default function Hero({ cfg, countdown, targetId = "ceremonia" }) {
   .cta-ghost{ padding: 11px 16px; }
 }
 
+        /* Keep all cover content inside the viewport, including the countdown. */
+        .hero.wedding-cover {
+          box-sizing: border-box;
+          height: auto;
+          min-height: 100vh;
+          min-height: 100svh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: space-between;
+          gap: clamp(24px, 5vh, 56px);
+          padding: clamp(24px, 6vh, 64px) 16px clamp(24px, 5vh, 56px);
+          overflow: hidden;
+        }
+        .wedding-cover .hero-headline {
+          position: relative;
+          top: auto; left: auto;
+          transform: none;
+          width: 100%; max-width: 720px;
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+        .wedding-cover .hero-countdown {
+          position: relative;
+          top: auto; bottom: auto; left: auto;
+          transform: none;
+          animation: none;
+          width: max-content;
+          max-width: 100%;
+          box-sizing: border-box;
+          margin-top: auto;
+          gap: 8px;
+          padding: 10px;
+        }
+        .wedding-cover .counter {
+          box-sizing: border-box;
+          min-width: 0;
+          width: clamp(62px, 19vw, 92px);
+          padding: 10px 6px;
+          border-radius: 8px;
+        }
+        .wedding-cover .scroll-cta {
+          position: relative;
+          left: auto; bottom: auto;
+          transform: none;
+          margin: 0;
+          gap: 0;
+        }
+        .wedding-cover .scroll-cue { display: none; }
+        .wedding-cover .h-date { max-width: 100%; box-sizing: border-box; white-space: normal; line-height: 1.5; }
+        @media (max-width: 700px) {
+          .hero.wedding-cover { gap: 18px; padding: 28px 12px 24px; }
+          .wedding-cover .hero-headline .script { font-size: clamp(46px, 13vw, 72px); }
+          .wedding-cover .hero-countdown { gap: 6px; padding: 8px; }
+          .wedding-cover .counter .n { font-size: 24px; }
+          .wedding-cover .counter .l { font-size: 10px; }
+        }
       `}</style>
 
       {/* Fondo (TU FOTO) */}
