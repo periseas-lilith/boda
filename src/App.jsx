@@ -139,7 +139,7 @@ export default function App() {
           ]}
         />
         <GalleryShowcasePro
-          video={{ src: "/img/dali/dali_3.mp4", poster: "/img/dali/dali_1.jpg", caption: "" }}
+          video={{ src: "/img/dali/dali_3.mp4?v=5d5e9cca", poster: "/img/dali/dali_1.jpg", caption: "" }}
           images={[
             { src: "/img/dali/dali_1.jpg", caption: "" },
             { src: "/img/dali/dali_2.jpg", caption: "" },
