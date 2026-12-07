@@ -9,7 +9,7 @@ export default function Hero({ cfg, countdown, targetId = "ceremonia" }) {
 
   useEffect(() => {
     const onScroll = () => {
-      const y = window.innerWidth <= 700 ? 0 : Math.min(window.scrollY, bgRef.current?.parentElement?.offsetHeight || 0) * 0.10;
+      const y = 0;
       if (bgRef.current) bgRef.current.style.transform = `translate3d(0, ${y}px, 0) scale(1.05)`;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -275,6 +275,32 @@ export default function Hero({ cfg, countdown, targetId = "ceremonia" }) {
         }
         .wedding-cover .scroll-cue { display: none; }
         .wedding-cover .h-date { max-width: 100%; box-sizing: border-box; white-space: normal; line-height: 1.5; }
+        /* Desktop only: show the entire portrait, with a soft full-width backdrop. */
+        @media (min-width: 701px) {
+          #root > .wedding-cover { background: #263b48; }
+          #root > .wedding-cover::before {
+            inset: -24px;
+            z-index: -3;
+            background: url('${cfg.heroImage}') center center / cover no-repeat;
+            filter: blur(26px) brightness(.55);
+            transform: scale(1.05);
+          }
+          #root > .wedding-cover img.bg {
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center center;
+            transform: none !important;
+            filter: brightness(.96);
+          }
+          #root > .wedding-cover .veil {
+            background: linear-gradient(180deg,rgba(12,12,18,.23),transparent 32%,transparent 60%,rgba(12,12,18,.38));
+          }
+          #root > .wedding-cover .hero-headline,
+          #root > .wedding-cover .hero-countdown,
+          #root > .wedding-cover .scroll-cta { z-index: 3; }
+        }
         @media (max-width: 700px) {
           .hero.wedding-cover { gap: 18px; padding: 28px 12px 24px; }
           .wedding-cover .hero-headline .script { font-size: clamp(46px, 13vw, 72px); }
