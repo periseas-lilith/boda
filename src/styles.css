@@ -241,3 +241,32 @@ html, body, #root { width: 100%; max-width: 100%; }
 /* Keep the cover and ceremony styles isolated despite shared hero class. */
 #root > section.hero { box-sizing: border-box; width: 100%; background-image: none; }
 #root > section.hero img.bg { object-fit: cover; object-position: center 28%; }
+
+
+/* Fondo costero para información general, sin alterar el ancho del contenido. */
+#detalles-religiosa {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
+#detalles-religiosa::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(143,169,189,.38), transparent 52%),
+    radial-gradient(ellipse at 85% 70%, rgba(176,141,87,.17), transparent 48%),
+    linear-gradient(145deg, #eaf3f8 0%, #c8dce5 45%, #f1e9d9 100%);
+  pointer-events: none;
+}
+#detalles-religiosa > .MuiCard-root {
+  position: relative;
+  box-shadow: 0 12px 40px rgba(59,85,112,.14);
+}
+@media (max-width: 600px) {
+  #detalles-religiosa > .MuiCard-root { border-radius: 12px; }
+}
