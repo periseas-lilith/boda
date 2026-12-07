@@ -221,6 +221,25 @@ export default function ReligiousDetails({
                         </Card>
                     </Section>
 
+                    <Section title="Itinerario · sábado 6 de febrero de 2027">
+                        <Grid container spacing={1.5}>
+                            {[
+                                ["1:00 PM", "Ceremonia religiosa", "Parroquia de la Virgen de la Soledad · Fundadores 205, Centro, 71980 Puerto Escondido, Oax.", "#ceremonia"],
+                                ["3:30 PM", "Convivencia", "Hotel El Mirador, área de albercas · Carretera Costera del Pacífico 113 Centro, Supermanzana Sector, Hidalgo, 71980 Puerto Escondido, Oax.", "#convivencia"],
+                                ["5:00 PM", "Recepción y ceremonia simbólica", "Restaurante La Terraza Zicatela · Av. Del Morro 15, Playa Zicatela, 70934 Puerto Escondido, Oax.", "#recepcion"],
+                            ].map(([time, title, address, href]) => (
+                                <Grid item xs={12} key={href}>
+                                    <Card sx={{ p: 2, border: `1px solid ${BLUE_LINE}` }}>
+                                        <Chip label={time} sx={{ background: BLUE_SOFT, color: BLUE, fontWeight: 700, mb: 1 }} />
+                                        <Typography fontWeight={700}>{title}</Typography>
+                                        <Typography variant="body2" sx={{ mt: .5 }}>{address}</Typography>
+                                        <Button href={href} sx={{ mt: 1 }}>Ver detalles y ubicación</Button>
+                                    </Card>
+                                </Grid>
+                            ))}
+                        </Grid>
+                    </Section>
+
                     {/* Fechas y plan de pagos */}
                     <Section title="Fechas y pagos">
                         <Grid container spacing={2}>
@@ -324,7 +343,7 @@ export default function ReligiousDetails({
                     <Divider sx={{ my: 2.5 }} />
 
                     {/* Galería fotos hotel */}
-                    <Section title="Hotel · fotos">
+                    <Section title="Hotel El Mirador · fotos">
                         <Box className="h-scroll">
                             {hotelPhotos.map((src, i) => (
                                 <Card
