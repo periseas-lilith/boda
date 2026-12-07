@@ -275,31 +275,40 @@ export default function Hero({ cfg, countdown, targetId = "ceremonia" }) {
         }
         .wedding-cover .scroll-cue { display: none; }
         .wedding-cover .h-date { max-width: 100%; box-sizing: border-box; white-space: normal; line-height: 1.5; }
-        /* Desktop only: show the entire portrait, with a soft full-width backdrop. */
+        /* Desktop: isolate the sharp portrait from the full-width blurred backdrop. */
         @media (min-width: 701px) {
-          #root > .wedding-cover { background: #263b48; }
-          #root > .wedding-cover::before {
-            inset: -24px;
+          section.hero.wedding-cover {
+            height: 100vh;
+            height: 100svh;
+            min-height: 520px;
+            background: #263b48 !important;
+          }
+          section.hero.wedding-cover::before {
+            inset: -32px;
             z-index: -3;
-            background: url('${cfg.heroImage}') center center / cover no-repeat;
-            filter: blur(26px) brightness(.55);
-            transform: scale(1.05);
+            background: url('${cfg.heroImage}') center center / cover no-repeat !important;
+            filter: blur(30px) brightness(.50);
+            transform: scale(1.08);
           }
-          #root > .wedding-cover img.bg {
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            object-position: center center;
+          section.hero.wedding-cover > img.bg {
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+            max-height: 100% !important;
+            object-fit: contain !important;
+            object-position: center center !important;
             transform: none !important;
-            filter: brightness(.96);
+            filter: brightness(.96) !important;
+            z-index: -2;
           }
-          #root > .wedding-cover .veil {
-            background: linear-gradient(180deg,rgba(12,12,18,.23),transparent 32%,transparent 60%,rgba(12,12,18,.38));
+          section.hero.wedding-cover > .veil {
+            background: linear-gradient(180deg,rgba(12,12,18,.25),transparent 30%,transparent 65%,rgba(12,12,18,.32));
           }
-          #root > .wedding-cover .hero-headline,
-          #root > .wedding-cover .hero-countdown,
-          #root > .wedding-cover .scroll-cta { z-index: 3; }
+          section.hero.wedding-cover .hero-headline,
+          section.hero.wedding-cover .hero-countdown,
+          section.hero.wedding-cover .scroll-cta { z-index: 3; }
         }
         @media (max-width: 700px) {
           .hero.wedding-cover { gap: 18px; padding: 28px 12px 24px; }
