@@ -149,7 +149,8 @@ export default function App() {
           `}</style>
         </section>
         <CeremonyCard cfg={religiousCeremony} whatsappUrl={whatsappUrl} />
-        <section id="convivencia" style={{ margin: 0, padding: "clamp(24px, 5vw, 64px) 16px", background: "linear-gradient(135deg, rgba(28,49,68,.86), rgba(59,85,112,.68)), url(/img/hotel/h1.jpg) center/cover", color: "#fff", width: "100vw", marginInline: "calc(50% - 50vw)", boxSizing: "border-box" }}>
+        <section id="convivencia" style={{ margin: 0, padding: "clamp(24px, 5vw, 64px) 16px", position: "relative", isolation: "isolate", overflow: "hidden", background: "#344b60", color: "#fff", width: "100vw", marginInline: "calc(50% - 50vw)", boxSizing: "border-box" }}>
+          <div aria-hidden="true" style={{ position: "absolute", inset: -16, zIndex: -1, background: "linear-gradient(135deg, rgba(28,49,68,.72), rgba(59,85,112,.56)), url(/img/hotel/h1.jpg) center/cover", filter: "blur(5px)", pointerEvents: "none" }} />
           <div style={{ maxWidth: 1120, margin: "auto", padding: "clamp(20px, 4vw, 48px)", background: "rgba(255,255,255,.14)", border: "1px solid rgba(255,255,255,.35)", borderRadius: 20, backdropFilter: "blur(10px)", boxSizing: "border-box" }}>
             <p style={{ letterSpacing: 2, textTransform: "uppercase" }}>Convivencia previa a la recepción</p>
             <h2 className="serif">Hotel El Mirador · Área de albercas</h2>
