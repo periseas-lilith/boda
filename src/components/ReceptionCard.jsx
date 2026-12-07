@@ -150,7 +150,7 @@ export default function ReceptionShowcase({ cfg = {} }) {
                 </Tooltip>
 
                 <Typography variant="overline" sx={{ letterSpacing: 2, color: "rgba(255,255,255,.9)" }}>
-                  Recepción — Buffet familiar
+                  Recepción y ceremonia simbólica
                 </Typography>
               </Box>
 
@@ -159,6 +159,7 @@ export default function ReceptionShowcase({ cfg = {} }) {
               </Typography>
 
               <Box sx={{ display: "grid", gap: 1.25, color: "rgba(255,255,255,.95)", mt: 2 }}>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}><AccessTimeIcon fontSize="small" /><Typography fontWeight={700}>{receptionTime}</Typography></Box>
                 <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                   <PlaceIcon fontSize="small" />
                   <Typography sx={{ opacity: .95 }}>{addressText}</Typography>
