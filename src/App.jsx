@@ -146,6 +146,9 @@ export default function App() {
             { src: "/img/dali/dali_4.jpg", caption: "" },
             { src: "/img/dali/dali_5.jpg", caption: "" },
             { src: "/img/dali/dali_6.jpg", caption: "" },
+            { src: "/img/dali/dali_7.jpg", alt: "Manos y anillos de los novios", caption: "" },
+            { src: "/img/dali/dali_8.jpg", alt: "Retrato de los novios en su boda civil", caption: "" },
+            { src: "/img/dali/dali_9.jpg", alt: "Los novios frente al árbol navideño", caption: "" },
           ]}
           bgImage="/img/dali/dali_2.jpg"   // opcional, si tienes una panorámica
           rounded={16}
