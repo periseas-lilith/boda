@@ -275,8 +275,8 @@ export default function Hero({ cfg, countdown, targetId = "ceremonia" }) {
         }
         .wedding-cover .scroll-cue { display: none; }
         .wedding-cover .h-date { max-width: 100%; box-sizing: border-box; white-space: normal; line-height: 1.5; }
-        /* Desktop: isolate the sharp portrait from the full-width blurred backdrop. */
-        @media (min-width: 701px) {
+        /* Wide landscape screens: use the dedicated horizontal photograph. */
+        @media (min-width: 701px) and (orientation: landscape) {
           section.hero.wedding-cover {
             height: 100vh;
             height: 100svh;
@@ -284,24 +284,16 @@ export default function Hero({ cfg, countdown, targetId = "ceremonia" }) {
             background: #263b48 !important;
           }
           section.hero.wedding-cover::before {
-            inset: -32px;
+            content: "";
+            position: absolute;
+            inset: 0;
             z-index: -3;
-            background: url('${cfg.heroImage}') center center / cover no-repeat !important;
-            filter: blur(30px) brightness(.50);
-            transform: scale(1.08);
+            background: url('/fondo_horizontal.png') center center / cover no-repeat !important;
+            filter: brightness(.82);
+            transform: none;
           }
           section.hero.wedding-cover > img.bg {
-            position: absolute !important;
-            inset: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            max-width: none !important;
-            max-height: 100% !important;
-            object-fit: contain !important;
-            object-position: center center !important;
-            transform: none !important;
-            filter: brightness(.96) !important;
-            z-index: -2;
+            display: none !important;
           }
           section.hero.wedding-cover > .veil {
             background: linear-gradient(180deg,rgba(12,12,18,.25),transparent 30%,transparent 65%,rgba(12,12,18,.32));
