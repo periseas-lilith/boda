@@ -190,3 +190,54 @@ section[id]{scroll-margin-top:72px}
     padding-left: 0px !important;
     padding-right: 0px  !important;
 }
+
+
+/* Full-bleed photographic backgrounds; keep original inner panel widths. */
+html, body, #root { width: 100%; max-width: 100%; }
+#ceremonia, #recepcion, #religiosa {
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw) !important;
+  box-sizing: border-box;
+}
+#ceremonia .hero, #recepcion .recep-hero, #religiosa .rel-hero {
+  width: 100%;
+  box-sizing: border-box;
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+}
+#ceremonia .hero {
+  height: auto;
+  min-height: clamp(520px, 72svh, 900px);
+  padding-inline: clamp(16px, 3vw, 40px);
+}
+#ceremonia .glass, #recepcion .glass-panel {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1120px;
+  min-width: 0;
+  margin-inline: auto;
+}
+#recepcion .recep-hero { padding-inline: clamp(16px, 3vw, 40px); }
+#religiosa .rel-hero { border-radius: 0; }
+#religiosa .rel-hero > :not(.rel-veil) {
+  max-width: 1120px;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+#ceremonia .glass .MuiGrid-container,
+#recepcion .glass-panel .MuiGrid-container { max-width: 100%; margin-inline: 0; }
+#ceremonia .glass .MuiGrid-item,
+#recepcion .glass-panel .MuiGrid-item { min-width: 0; overflow-wrap: anywhere; }
+#ceremonia .glass .MuiButton-root,
+#recepcion .glass-panel .MuiButton-root { white-space: normal; }
+@media (max-width: 600px) {
+  #ceremonia .hero { min-height: 520px; padding-block: 48px; }
+  #ceremonia .glass, #recepcion .glass-panel { padding: 20px; }
+  #ceremonia .glass .MuiGrid-item,
+  #recepcion .glass-panel .MuiGrid-item { padding-left: 0; }
+}
+/* Keep the cover and ceremony styles isolated despite shared hero class. */
+#root > section.hero { box-sizing: border-box; width: 100%; background-image: none; }
+#root > section.hero img.bg { object-fit: cover; object-position: center 28%; }
