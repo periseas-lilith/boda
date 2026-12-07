@@ -284,9 +284,12 @@ export default function GalleryShowcasePro({
         .gal-stage .g-video3 { grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:auto; align-items:start; }
         .gal-stage .g-video3 > .tile { grid-column:auto; grid-row:auto; }
         .gal-stage .g-video3 > .gv-video { grid-column:1/-1; grid-row:auto; width:100%; max-width:840px; justify-self:center; }
-        .gal-stage .g-video3 > .tile:not(.gv-video) { background:rgba(12,20,30,.35); }
+        .gal-stage .g-video3 > .tile:not(.gv-video) {
+          width:100%; aspect-ratio:2 / 3; background:rgba(12,20,30,.35);
+          display:flex; align-items:center; justify-content:center;
+        }
         .gal-stage .g-video3 > .tile:not(.gv-video) img {
-          width:100%; height:auto; object-fit:contain; transform:none; filter:none;
+          width:100%; height:100%; object-fit:cover; object-position:center; transform:none; filter:none;
         }
         .gal-stage .g-video3 > .tile:not(.gv-video):hover img { transform:none; }
         .gal-stage .gv-video video {
