@@ -279,7 +279,7 @@ export default function GalleryShowcasePro({
       <div className={`gal ${resolvedLayout === "video3" ? "g-video3" : resolvedLayout === "focus" ? "g-focus" : "g-collage5"}`}>
         {resolvedLayout === "video3" && hasVideo && (
           <figure className="tile gv-video" onClick={() => openAt(0)} role="button" aria-label="Abrir video">
-            <video src={video.src} poster={video.poster} muted playsInline preload="metadata" />
+            <video src={video.src} poster={video.poster} controls playsInline preload="metadata" onClick={(event) => event.stopPropagation()} />
             <div className="shade" />
             <figcaption className="badge">Video</figcaption>
             {video.caption && <div className="caption">{video.caption}</div>}
